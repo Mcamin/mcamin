@@ -49,7 +49,7 @@ ai_automation: [LLM routing, RAG/agents, MCP tool integration, multi-agent workf
 | **[homelab-compose-stack](https://github.com/Mcamin/homelab-compose-stack)** | Reusable Docker Compose templates for self-hosted infrastructure (reverse proxy, monitoring, automation) | ![](https://img.shields.io/github/stars/Mcamin/homelab-compose-stack?style=flat-square&label=%E2%98%85&color=2c5364) ![](https://img.shields.io/github/languages/top/Mcamin/homelab-compose-stack?style=flat-square) |
 | **[cftc-cot](https://github.com/Mcamin/cftc-cot)** · **[cot-analysis](https://github.com/Mcamin/cot-analysis)** | Python library for CFTC Commitments-of-Traders archives, plus feature engineering and directional-bias scoring on top | ![](https://img.shields.io/github/stars/Mcamin/cftc-cot?style=flat-square&label=%E2%98%85&color=2c5364) ![](https://img.shields.io/github/stars/Mcamin/cot-analysis?style=flat-square&label=%E2%98%85&color=2c5364) |
 
-<sub>Also: [mlflow-selfhosted](https://github.com/Mcamin/mlflow-selfhosted) (MLflow + MinIO + Postgres) · [termin-bot](https://github.com/Mcamin/termin-bot) (Berlin appointment finder) · [DASH-HLS-Generator](https://github.com/Mcamin/DASH-HLS-Generator) (FFmpeg streaming packager)</sub>
+<sub>Also: [mlflow-selfhosted](https://github.com/Mcamin/mlflow-selfhosted) (MLflow + MinIO + Postgres) · [termin-bot](https://github.com/Mcamin/termin-bot) (Berlin appointment finder)</sub>
 
 ---
 
