@@ -38,7 +38,9 @@ jobs:
             url = page.next;
           }
 
+          // Archived images (Docker Hub status "archived") are not shown.
           const images = repositories
+            .filter(({ status_description }) => status_description !== 'archived')
             .map(({ name, pull_count }) => ({ name, pulls: Number(pull_count) || 0 }))
             .sort((a, b) => b.pulls - a.pulls || a.name.localeCompare(b.name));
           const totalPulls = images.reduce((sum, image) => sum + image.pulls, 0);
