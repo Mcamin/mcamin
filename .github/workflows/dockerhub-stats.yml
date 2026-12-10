@@ -18,47 +18,60 @@ jobs:
 
       - name: Refresh Docker Hub statistics
         env:
-          DOCKERHUB_NAMESPACE: madtomy
+          # First namespace = current publishing account (badge links point there).
+          DOCKERHUB_NAMESPACES: madevhq madtomy
+          # Archived images with a successor stay listed (their pulls count) and point to the new image.
+          DOCKERHUB_SUCCESSORS: '{"madtomy/comfy-ui": "madevhq/comfyui"}'
         run: |
           node <<'NODE'
           const fs = require('node:fs');
 
           (async () => {
-          const namespace = process.env.DOCKERHUB_NAMESPACE;
+          const namespaces = process.env.DOCKERHUB_NAMESPACES.split(/\s+/).filter(Boolean);
+          const successors = JSON.parse(process.env.DOCKERHUB_SUCCESSORS || '{}');
           const repositories = [];
-          let url = `https://hub.docker.com/v2/repositories/${namespace}/?page_size=100`;
-
-          while (url) {
-            const response = await fetch(url);
-            if (!response.ok) {
-              throw new Error(`Docker Hub API request failed: ${response.status} ${response.statusText}`);
+          for (const namespace of namespaces) {
+            let url = `https://hub.docker.com/v2/repositories/${namespace}/?page_size=100`;
+            while (url) {
+              const response = await fetch(url);
+              if (!response.ok) {
+                throw new Error(`Docker Hub API request failed for ${namespace}: ${response.status} ${response.statusText}`);
+              }
+              const page = await response.json();
+              repositories.push(...page.results.map((repo) => ({ ...repo, namespace })));
+              url = page.next;
             }
-            const page = await response.json();
-            repositories.push(...page.results);
-            url = page.next;
           }
 
-          // Archived images (Docker Hub status "archived") are not shown.
+          // Archived images are hidden unless they have a successor (their history still counts).
           const images = repositories
-            .filter(({ status_description }) => status_description !== 'archived')
-            .map(({ name, pull_count }) => ({ name, pulls: Number(pull_count) || 0 }))
-            .sort((a, b) => b.pulls - a.pulls || a.name.localeCompare(b.name));
+            .map(({ namespace, name, pull_count, status_description }) => ({
+              ref: `${namespace}/${name}`,
+              pulls: Number(pull_count) || 0,
+              archived: status_description === 'archived',
+            }))
+            .filter((image) => !image.archived || successors[image.ref])
+            .sort((a, b) => (a.ref.startsWith(namespaces[0] + '/') ? 0 : 1) - (b.ref.startsWith(namespaces[0] + '/') ? 0 : 1)
+              || b.pulls - a.pulls || a.ref.localeCompare(b.ref));
           const totalPulls = images.reduce((sum, image) => sum + image.pulls, 0);
+          const activeCount = images.filter((image) => !image.archived).length;
           const format = new Intl.NumberFormat('en-US');
-          const table = images.map(({ name, pulls }) =>
-            `| [\`${name}\`](https://hub.docker.com/r/${namespace}/${name}) | ${format.format(pulls)} |`
+          const table = images.map(({ ref, pulls, archived }) =>
+            `| [\`${ref}\`](https://hub.docker.com/r/${ref}) | ${format.format(pulls)} | ${archived ? `retired → \`${successors[ref]}\`` : ''} |`
           ).join('\n');
+          const home = `https://hub.docker.com/u/${namespaces[0]}`;
           const stats = [
             '<p align="center">',
-            `  <a href="https://hub.docker.com/u/${namespace}"><img src="https://img.shields.io/badge/Docker%20Hub-${encodeURIComponent(format.format(totalPulls) + ' pulls')}-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Hub pulls" /></a>`,
-            `  <a href="https://hub.docker.com/u/${namespace}"><img src="https://img.shields.io/badge/Public%20images-${images.length}-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Public Docker images" /></a>`,
+            `  <a href="${home}"><img src="https://img.shields.io/badge/Docker%20Hub-${encodeURIComponent(format.format(totalPulls) + ' pulls')}-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Hub pulls" /></a>`,
+            `  <a href="${home}"><img src="https://img.shields.io/badge/Public%20images-${activeCount}-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Public Docker images" /></a>`,
+            '  <a href="https://github.com/Mcamin/comfyui-docker/pkgs/container/comfyui"><img src="https://img.shields.io/badge/ghcr.io-comfyui-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Container Registry" /></a>',
             '</p>',
             '',
-            '| Image | Pulls |',
-            '| :-- | --: |',
+            '| Image | Pulls | |',
+            '| :-- | --: | :-- |',
             table,
             '',
-            '<sub>Updated daily from Docker Hub\'s public API.</sub>',
+            `<sub>Updated daily from Docker Hub's public API (accounts ${namespaces.join(' + ')}).</sub>`,
           ].join('\n');
 
           const readmePath = 'README.md';
