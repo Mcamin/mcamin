@@ -8,6 +8,11 @@ on:
     branches: [main]
     paths: [".github/workflows/generate-stats.yml"]
 
+concurrency:
+  # One run of this workflow at a time; a second one waits instead of racing the push.
+  group: generate-stats
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,6 +20,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, so the rebase before pushing can find the common base
 
       - name: Generate stats card
         uses: stats-organization/github-readme-stats-action@v2
@@ -38,4 +45,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add profile/*.svg
           git commit -m "chore: refresh README stat cards" || exit 0
-          git push
+          # main may have moved since this run checked out (a re-run of an older run, or the
+          # other stats workflow pushed meanwhile): replay this commit on top, retry twice.
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying in 10 s."
+            sleep 10
+          done
+          echo "Could not push after 3 attempts." >&2
+          exit 1
