@@ -9,12 +9,19 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  # One run of this workflow at a time; a second one waits instead of racing the push.
+  group: dockerhub-stats
+  cancel-in-progress: false
+
 jobs:
   update-readme:
     runs-on: ubuntu-latest
     steps:
       - name: Check out profile repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, so the rebase before pushing can find the common base
 
       - name: Refresh Docker Hub statistics
         env:
@@ -101,4 +108,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
           git commit -m "chore: refresh Docker Hub statistics"
-          git push
+          # main may have moved since this run checked out (a re-run of an older run, or the
+          # other stats workflow pushed meanwhile): replay this commit on top, retry twice.
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying in 10 s."
+            sleep 10
+          done
+          echo "Could not push after 3 attempts." >&2
+          exit 1
