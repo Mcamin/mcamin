@@ -84,15 +84,16 @@ ai_automation: [LLM routing, RAG/agents, MCP tool integration, multi-agent workf
 
 <!-- DOCKERHUB_STATS:START -->
 <p align="center">
-  <a href="https://hub.docker.com/u/madevhq"><img src="https://img.shields.io/badge/Docker%20Hub-42%2C687%20pulls-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Hub pulls" /></a>
-  <a href="https://hub.docker.com/u/madevhq"><img src="https://img.shields.io/badge/Public%20images-6-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Public Docker images" /></a>
+  <a href="https://hub.docker.com/u/madevhq"><img src="https://img.shields.io/badge/Docker%20Hub-43%2C315%20pulls-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Hub pulls" /></a>
+  <a href="https://hub.docker.com/u/madevhq"><img src="https://img.shields.io/badge/Public%20images-7-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Public Docker images" /></a>
   <a href="https://github.com/Mcamin/comfyui-docker/pkgs/container/comfyui"><img src="https://img.shields.io/badge/ghcr.io-comfyui-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Container Registry" /></a>
 </p>
 
 | Image | Pulls | |
 | :-- | --: | :-- |
-| [`madevhq/comfyui`](https://hub.docker.com/r/madevhq/comfyui) | 1,864 |  |
-| [`madtomy/comfy-ui`](https://hub.docker.com/r/madtomy/comfy-ui) | 28,672 | retired → `madevhq/comfyui` |
+| [`madevhq/comfyui`](https://hub.docker.com/r/madevhq/comfyui) | 2,012 |  |
+| [`madevhq/mlflow`](https://hub.docker.com/r/madevhq/mlflow) | 456 |  |
+| [`madtomy/comfy-ui`](https://hub.docker.com/r/madtomy/comfy-ui) | 28,696 | retired → `madevhq/comfyui` |
 | [`madtomy/jobscraper-api`](https://hub.docker.com/r/madtomy/jobscraper-api) | 9,387 |  |
 | [`madtomy/jupyter-gpu`](https://hub.docker.com/r/madtomy/jupyter-gpu) | 920 |  |
 | [`madtomy/comfy-download`](https://hub.docker.com/r/madtomy/comfy-download) | 864 |  |
