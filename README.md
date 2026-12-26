@@ -84,21 +84,21 @@ ai_automation: [LLM routing, RAG/agents, MCP tool integration, multi-agent workf
 
 <!-- DOCKERHUB_STATS:START -->
 <p align="center">
-  <a href="https://hub.docker.com/u/madevhq"><img src="https://img.shields.io/badge/Docker%20Hub-45%2C189%20pulls-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Hub pulls" /></a>
+  <a href="https://hub.docker.com/u/madevhq"><img src="https://img.shields.io/badge/Docker%20Hub-45%2C592%20pulls-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Hub pulls" /></a>
   <a href="https://hub.docker.com/u/madevhq"><img src="https://img.shields.io/badge/Public%20images-7-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Public Docker images" /></a>
   <a href="https://github.com/Mcamin/comfyui-docker/pkgs/container/comfyui"><img src="https://img.shields.io/badge/ghcr.io-comfyui-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Container Registry" /></a>
 </p>
 
 | Image | Pulls | |
 | :-- | --: | :-- |
-| [`madevhq/comfyui`](https://hub.docker.com/r/madevhq/comfyui) | 3,174 |  |
-| [`madevhq/mlflow`](https://hub.docker.com/r/madevhq/mlflow) | 955 |  |
-| [`madtomy/comfy-ui`](https://hub.docker.com/r/madtomy/comfy-ui) | 28,862 | retired → `madevhq/comfyui` |
-| [`madtomy/jobscraper-api`](https://hub.docker.com/r/madtomy/jobscraper-api) | 9,401 |  |
-| [`madtomy/jupyter-gpu`](https://hub.docker.com/r/madtomy/jupyter-gpu) | 922 |  |
+| [`madevhq/comfyui`](https://hub.docker.com/r/madevhq/comfyui) | 3,477 |  |
+| [`madevhq/mlflow`](https://hub.docker.com/r/madevhq/mlflow) | 1,020 |  |
+| [`madtomy/comfy-ui`](https://hub.docker.com/r/madtomy/comfy-ui) | 28,886 | retired → `madevhq/comfyui` |
+| [`madtomy/jobscraper-api`](https://hub.docker.com/r/madtomy/jobscraper-api) | 9,407 |  |
+| [`madtomy/jupyter-gpu`](https://hub.docker.com/r/madtomy/jupyter-gpu) | 926 |  |
 | [`madtomy/comfy-download`](https://hub.docker.com/r/madtomy/comfy-download) | 874 |  |
 | [`madtomy/jellyfin-media-status-sync`](https://hub.docker.com/r/madtomy/jellyfin-media-status-sync) | 695 |  |
-| [`madtomy/mlflow`](https://hub.docker.com/r/madtomy/mlflow) | 306 |  |
+| [`madtomy/mlflow`](https://hub.docker.com/r/madtomy/mlflow) | 307 |  |
 
 <sub>Updated daily from Docker Hub's public API (accounts madevhq + madtomy).</sub>
 <!-- DOCKERHUB_STATS:END -->
