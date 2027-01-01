@@ -84,18 +84,18 @@ ai_automation: [LLM routing, RAG/agents, MCP tool integration, multi-agent workf
 
 <!-- DOCKERHUB_STATS:START -->
 <p align="center">
-  <a href="https://hub.docker.com/u/madevhq"><img src="https://img.shields.io/badge/Docker%20Hub-46%2C727%20pulls-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Hub pulls" /></a>
+  <a href="https://hub.docker.com/u/madevhq"><img src="https://img.shields.io/badge/Docker%20Hub-46%2C956%20pulls-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Hub pulls" /></a>
   <a href="https://hub.docker.com/u/madevhq"><img src="https://img.shields.io/badge/Public%20images-7-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Public Docker images" /></a>
   <a href="https://github.com/Mcamin/comfyui-docker/pkgs/container/comfyui"><img src="https://img.shields.io/badge/ghcr.io-comfyui-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Container Registry" /></a>
 </p>
 
 | Image | Pulls | |
 | :-- | --: | :-- |
-| [`madevhq/comfyui`](https://hub.docker.com/r/madevhq/comfyui) | 4,358 |  |
-| [`madevhq/mlflow`](https://hub.docker.com/r/madevhq/mlflow) | 1,143 |  |
-| [`madtomy/comfy-ui`](https://hub.docker.com/r/madtomy/comfy-ui) | 29,013 | retired → `madevhq/comfyui` |
+| [`madevhq/comfyui`](https://hub.docker.com/r/madevhq/comfyui) | 4,525 |  |
+| [`madevhq/mlflow`](https://hub.docker.com/r/madevhq/mlflow) | 1,177 |  |
+| [`madtomy/comfy-ui`](https://hub.docker.com/r/madtomy/comfy-ui) | 29,040 | retired → `madevhq/comfyui` |
 | [`madtomy/jobscraper-api`](https://hub.docker.com/r/madtomy/jobscraper-api) | 9,411 |  |
-| [`madtomy/jupyter-gpu`](https://hub.docker.com/r/madtomy/jupyter-gpu) | 926 |  |
+| [`madtomy/jupyter-gpu`](https://hub.docker.com/r/madtomy/jupyter-gpu) | 927 |  |
 | [`madtomy/comfy-download`](https://hub.docker.com/r/madtomy/comfy-download) | 874 |  |
 | [`madtomy/jellyfin-media-status-sync`](https://hub.docker.com/r/madtomy/jellyfin-media-status-sync) | 695 |  |
 | [`madtomy/mlflow`](https://hub.docker.com/r/madtomy/mlflow) | 307 |  |
